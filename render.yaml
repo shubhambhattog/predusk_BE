@@ -1,0 +1,17 @@
+# Render Blueprint for Me-API Server
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: me-api-server
+    runtime: node
+    plan: free
+    buildCommand: pnpm install
+    startCommand: pnpm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false  # Set manually in Render dashboard
+      - key: FRONTEND_URL
+        sync: false  # Set to your Vercel URL
