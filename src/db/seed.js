@@ -13,36 +13,52 @@ async function seed() {
     await db.delete(work);
     await db.delete(profile);
 
-    // 1. Seed Profile (YOUR DATA)
+    // 1. Seed Profile (SHUBHAM BHATT)
     const [myProfile] = await db
         .insert(profile)
         .values({
-            name: "Shubham Bhattog",
-            email: "shubhambhattog@gmail.com",
-            education: "B.Tech Computer Science",
+            name: "Shubham Bhatt",
+            email: "shubhambhatt2206@gmail.com",
+            education: "B.Tech ECE with Minor in AI & ML, NIT Delhi (2023-2027)",
             github: "https://github.com/shubhambhattog",
-            linkedin: "https://linkedin.com/in/shubhambhattog",
-            portfolio: "https://shubhambhattog.dev",
+            linkedin: "https://www.linkedin.com/in/shubhambhattog/",
+            portfolio: "https://shubhambhatt.dev",
         })
         .returning();
     console.log("✓ Profile seeded");
 
     // 2. Seed Skills
     const skillNames = [
-        "JavaScript",
-        "TypeScript",
+        // Languages
+        "C/C++",
+        "Java",
         "Python",
+        "JavaScript",
+        "SQL",
+        // Frameworks/Libraries
         "React",
         "Next.js",
         "Node.js",
-        "Express",
-        "PostgreSQL",
-        "MongoDB",
-        "RabbitMQ",
-        "Docker",
-        "Git",
+        "Express.js",
+        "FastAPI",
         "Tailwind CSS",
-        "Drizzle ORM",
+        // Databases
+        "MongoDB",
+        "PostgreSQL",
+        "Neo4j",
+        "Qdrant",
+        "Redis",
+        // AI/ML
+        "LangChain",
+        "OpenAI API",
+        "Vector Embeddings",
+        "RAG Systems",
+        // DevOps & Tools
+        "Git",
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "RabbitMQ",
     ];
 
     const createdSkills = await db
@@ -57,25 +73,25 @@ async function seed() {
         skillMap[s.name] = s.id;
     });
 
-    // 3. Seed Projects (YOUR PROJECTS)
+    // 3. Seed Projects
     const projectsData = [
         {
             title: "FetchJobs",
-            description: "Job aggregation platform with Telegram integration, real-time notifications, and premium features",
+            description: "Production-ready job aggregation platform with event-driven architecture (Python → RabbitMQ → Node.js → PostgreSQL), AI-powered job parser using Gemini API, Dodo Payments integration with HMAC-SHA256 webhook verification, deployed on Azure and Vercel with 99.9% uptime",
             link: "https://fetchjobs.in",
-            skills: ["Next.js", "Node.js", "PostgreSQL", "RabbitMQ", "TypeScript"],
+            skills: ["Next.js", "Node.js", "Python", "PostgreSQL", "RabbitMQ", "Redis", "Docker"],
         },
         {
-            title: "Portfolio Website",
-            description: "Personal portfolio built with Next.js and Tailwind CSS",
-            link: "https://shubhambhattog.dev",
-            skills: ["Next.js", "React", "Tailwind CSS", "TypeScript"],
+            title: "StudyNotion",
+            description: "Full-stack EdTech platform with Razorpay payment gateway, JWT authentication, role-based authorization (Student/Instructor/Admin), Cloudinary video upload, course progress tracking, and rating/review system",
+            link: "https://github.com/shubhambhattog/StudyNotion",
+            skills: ["React", "Node.js", "Express.js", "MongoDB", "Tailwind CSS"],
         },
         {
             title: "Me-API Playground",
-            description: "RESTful API to store and query personal profile data",
-            link: "https://github.com/shubhambhattog/me-api",
-            skills: ["Node.js", "Express", "PostgreSQL", "Drizzle ORM"],
+            description: "RESTful personal profile API demonstrating backend fundamentals: proper schema design, filtering queries, search functionality, and deployment",
+            link: "https://predusk-fe.vercel.app",
+            skills: ["Node.js", "Express.js", "PostgreSQL", "Next.js", "Tailwind CSS"],
         },
     ];
 
@@ -101,19 +117,19 @@ async function seed() {
     }
     console.log(`✓ ${projectsData.length} projects seeded`);
 
-    // 4. Seed Work Experience (YOUR WORK)
+    // 4. Seed Work Experience
     const workData = [
         {
-            company: "Your Company",
-            role: "Software Engineer Intern",
-            duration: "Jan 2025 - Present",
-            description: "Building backend APIs and microservices",
+            company: "CareSetu",
+            role: "Frontend Dev Intern",
+            duration: "May 2025 - Aug 2025",
+            description: "Developed Google Maps-based hospital location picker reducing onboarding time by 25%. Automated contact form validation with 40% decrease in invalid submissions. Refactored React components for 20% improvement in page load speed. Collaborated using Git and Agile practices.",
         },
         {
-            company: "Freelance",
-            role: "Full Stack Developer",
-            duration: "2024",
-            description: "Built web applications for clients using React and Node.js",
+            company: "Training and Placement Cell, NITD",
+            role: "Coordinator",
+            duration: "Jun 2020 - Present",
+            description: "Coordinated placement drives, managed databases, and mentored juniors on technical topics.",
         },
     ];
 
